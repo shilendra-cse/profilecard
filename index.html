@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shilendra Singh’s personal profile, projects, and contact details.">
+  <title>Shilendra Singh | Profile</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4541a'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='white'%3ESS%3C/text%3E%3C/svg%3E">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('profile-theme'); } catch {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f5f2;
+      --card: #ffffff;
+      --text: #171717;
+      --muted: #5f5f5f;
+      --border: #dcdcd7;
+      --control-border: #8a8a8a;
+      --accent: #b4541a;
+      --inset: #f7f7f4;
+      --primary-text: #ffffff;
+      --primary-hover: color-mix(in srgb, var(--accent) 88%, var(--text));
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0f0f0f;
+      --card: #171717;
+      --text: #ededed;
+      --muted: #a3a3a3;
+      --border: #2b2b2b;
+      --control-border: #808080;
+      --accent: #f0a35e;
+      --inset: #1e1e1e;
+      --primary-text: #171717;
+      --primary-hover: color-mix(in srgb, var(--accent) 88%, var(--text));
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+    }
+    .top, .project-links, .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top { justify-content: space-between; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    button, a { font: inherit; }
+    button {
+      min-height: 44px;
+      cursor: pointer;
+      border: 1px solid var(--control-border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+    }
+    button:focus-visible, a:focus-visible, .proof:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .theme-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+    }
+    svg { width: 20px; height: 20px; }
+    [hidden] { display: none !important; }
+    h1 {
+      margin: 16px 0 0;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .role { margin: 8px 0 0; font-size: 15px; font-weight: 600; text-wrap: balance; }
+    .location { margin: 8px 0 0; color: var(--muted); }
+    .bio { margin: 16px 0 0; }
+    section { margin-top: 28px; }
+    h2 {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .project, .proofs {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--inset);
+    }
+    .project { padding: 16px; }
+    .project-title { margin: 0; font-weight: 600; }
+    .project-description { margin: 8px 0 0; }
+    .project-links { flex-wrap: wrap; gap: 16px; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      max-width: 100%;
+      color: var(--accent);
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+    .project-links a svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+    .proofs {
+      display: grid;
+      margin-top: 8px;
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+    }
+    .proof {
+      grid-area: 1 / 1;
+      min-height: 3.1em;
+      margin: 0;
+      color: var(--muted);
+      visibility: hidden;
+    }
+    .proof[data-active="true"] { visibility: visible; }
+    .contact-actions { flex-wrap: wrap; margin-top: 8px; }
+    .resume {
+      min-width: 192px;
+      min-height: 44px;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+    .resume svg { width: 16px; height: 16px; }
+    .copy {
+      min-width: 112px;
+      text-align: center;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    body, .card, button, a, .avatar, .location, .proof {
+      transition: background-color 150ms, color 150ms, border-color 150ms;
+    }
+    @media (hover: hover) {
+      .theme-button:hover {
+        background: var(--inset);
+        color: var(--text);
+        border-radius: 10px;
+      }
+      .skill:hover, .copy:hover { background: var(--inset); }
+      .resume:hover { background: var(--primary-hover); }
+      a:hover { text-decoration-thickness: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body, .card, button, a, .avatar, .location, .proof { transition: none; }
+    }
+    @media (max-width: 479px) {
+      .card { padding: 20px; }
+    }
+    @media (min-width: 900px) {
+      body { padding: 24px; }
+      .card {
+        max-width: 880px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 40px;
+        align-items: start;
+      }
+      .identity { grid-column: 1; grid-row: 1; }
+      .details { grid-column: 2; grid-row: 1 / 3; }
+      .contact-section { grid-column: 1; grid-row: 2; }
+      .project-section, .contact-section { margin-top: 0; }
+      .skills-section { margin-top: 24px; }
+      .card section, .details { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="identity">
+    <div class="top">
+      <div class="avatar" aria-hidden="true">SS</div>
+      <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg id="sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"></path>
+        </svg>
+        <svg id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"></path>
+        </svg>
+      </button>
+    </div>
+    <h1>Shilendra Singh</h1>
+    <p class="role">Backend Engineer · AI Agents &amp; Distributed Systems</p>
+    <p class="location">India</p>
+    <p class="bio">I build and ship AI agents and event-driven backend systems in TypeScript. I built and launched Hobai, an autonomous coding agent, and load-tested a single 2 vCPU worker at 1,000 concurrent agent runs.</p>
+    </div>
+    <div class="details">
+    <section class="project-section" aria-labelledby="project-heading">
+      <h2 id="project-heading">Featured project</h2>
+      <div class="project">
+        <p class="project-title">Hobai</p>
+        <p class="project-description">Autonomous coding agent that takes a task and opens a pull request.</p>
+        <div class="project-links">
+          <a href="https://hobai.app" target="_blank" rel="noopener noreferrer">hobai.app
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"></path></svg>
+          </a>
+          <a href="https://github.com/shilendra-cse/hobai" target="_blank" rel="noopener noreferrer">GitHub
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="skills-section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical skills</h2>
+      <div class="skills" role="tablist" aria-labelledby="skills-heading">
+        <button class="skill" id="tab-ai" type="button" role="tab" aria-selected="true" aria-controls="proof-ai" tabindex="0">AI agents</button>
+        <button class="skill" id="tab-aws" type="button" role="tab" aria-selected="false" aria-controls="proof-aws" tabindex="-1">AWS</button>
+        <button class="skill" id="tab-ts" type="button" role="tab" aria-selected="false" aria-controls="proof-ts" tabindex="-1">TypeScript</button>
+      </div>
+      <div class="proofs">
+        <p class="proof" id="proof-ai" role="tabpanel" aria-labelledby="tab-ai" data-active="true" tabindex="0">Designed Hobai's tool-calling loop, with multi-provider LLM failover and an eval harness on real repos.</p>
+        <p class="proof" id="proof-aws" role="tabpanel" aria-labelledby="tab-aws" aria-hidden="true">Built serverless notification flows on Lambda and S3 for Aris Infra's procurement platform.</p>
+        <p class="proof" id="proof-ts" role="tabpanel" aria-labelledby="tab-ts" aria-hidden="true">Wrote SuperExpress, an Express-style web framework on raw TCP sockets, published on npm.</p>
+      </div>
+    </section>
+    </div>
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <a href="mailto:business.shilendra@gmail.com">business.shilendra@gmail.com</a>
+      <div class="contact-actions">
+        <a class="resume" href="Shilendra_Singh_Resume.pdf" download="Shilendra_Singh_Resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path></svg>
+          Download resume
+        </a>
+        <button class="copy" id="copy-email" type="button">Copy email</button>
+      </div>
+      <span class="sr-only" id="save-status" role="status" aria-live="polite"></span>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const sun = document.getElementById('sun');
+    const moon = document.getElementById('moon');
+    const skills = Array.from(document.querySelectorAll('.skill'));
+    const copyButton = document.getElementById('copy-email');
+    const status = document.getElementById('save-status');
+    let copyTimer;
+
+    function updateThemeButton() {
+      const dark = root.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      sun.toggleAttribute('hidden', !dark);
+      moon.toggleAttribute('hidden', dark);
+    }
+
+    function toggleTheme() {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try { localStorage.setItem('profile-theme', theme); } catch {}
+      updateThemeButton();
+    }
+
+    function selectSkill(index) {
+      skills.forEach((button, position) => {
+        const selected = position === index;
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        panel.dataset.active = String(selected);
+        panel.toggleAttribute('aria-hidden', !selected);
+        if (selected) panel.tabIndex = 0;
+        else panel.removeAttribute('tabindex');
+      });
+    }
+
+    function handleSkillKey(event) {
+      const index = skills.indexOf(event.currentTarget);
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % skills.length;
+      else if (event.key === 'ArrowLeft') next = (index + skills.length - 1) % skills.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = skills.length - 1;
+      else return;
+      event.preventDefault();
+      selectSkill(next);
+      skills[next].focus();
+    }
+
+    async function copyEmail() {
+      try {
+        await navigator.clipboard.writeText('business.shilendra@gmail.com');
+      } catch {
+        return;
+      }
+      copyButton.textContent = 'Copied';
+      status.textContent = 'Email copied.';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyButton.textContent = 'Copy email';
+        if (status.textContent === 'Email copied.') status.textContent = '';
+      }, 2000);
+    }
+
+    updateThemeButton();
+    themeButton.addEventListener('click', toggleTheme);
+    skills.forEach((button, index) => {
+      button.addEventListener('click', () => selectSkill(index));
+      button.addEventListener('keydown', handleSkillKey);
+    });
+    copyButton.addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
